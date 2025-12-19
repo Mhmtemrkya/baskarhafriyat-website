@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold: 36 74% 53%;
+    --gold-light: 45 100% 62%;
+    --gold-accent: 43 71% 87%;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: #d4af37;
+  }
+
+  .bg-gold {
+    background-color: #d4af37;
+  }
+
+  .border-gold {
+    border-color: #d4af37;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #f4e4c1 100%);
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #f4e4c1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-shine {
+    background: linear-gradient(
+      90deg,
+      rgba(212, 175, 55, 0) 0%,
+      rgba(255, 215, 0, 0.8) 50%,
+      rgba(212, 175, 55, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shine 3s infinite;
+  }
+
+  @keyframes shine {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  @keyframes glow {
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.8),
+        0 0 60px rgba(212, 175, 55, 0.6);
+    }
+  }
+
+  .animate-pulse-gold {
+    animation: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-gold {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .parallax {
+    transition: transform 0.5s ease-out;
+  }
+
+  .hover-lift {
+    transition: all 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-10px);
+  }
+
+  .glass-effect {
+    background: rgba(212, 175, 55, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+}
+
+/* Admin Theme Variables */
+:root {
+  /* Dark Theme (Default) */
+  --admin-bg-primary: #0a0a0a;
+  --admin-bg-secondary: #111111;
+  --admin-bg-tertiary: #1a1a1a;
+  --admin-bg-card: rgba(17, 17, 17, 0.8);
+  --admin-text-primary: #ffffff;
+  --admin-text-secondary: #d1d5db;
+  --admin-text-muted: #9ca3af;
+  --admin-border: rgba(212, 175, 55, 0.2);
+  --admin-border-light: rgba(255, 255, 255, 0.1);
+  --admin-input-bg: rgba(0, 0, 0, 0.5);
+  --admin-hover-bg: rgba(212, 175, 55, 0.1);
+}
+
+.admin-light {
+  --admin-bg-primary: #f8fafc;
+  --admin-bg-secondary: #ffffff;
+  --admin-bg-tertiary: #f1f5f9;
+  --admin-bg-card: rgba(255, 255, 255, 0.9);
+  --admin-text-primary: #0f172a;
+  --admin-text-secondary: #334155;
+  --admin-text-muted: #64748b;
+  --admin-border: rgba(212, 175, 55, 0.3);
+  --admin-border-light: rgba(0, 0, 0, 0.1);
+  --admin-input-bg: rgba(241, 245, 249, 0.8);
+  --admin-hover-bg: rgba(212, 175, 55, 0.15);
+}
+
+/* Admin Theme Classes */
+.admin-theme-bg {
+  background: linear-gradient(
+    to bottom right,
+    var(--admin-bg-primary),
+    var(--admin-bg-secondary),
+    var(--admin-bg-primary)
+  );
+}
+
+.admin-theme-card {
+  background: var(--admin-bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--admin-border);
+}
+
+.admin-theme-text {
+  color: var(--admin-text-primary);
+}
+
+.admin-theme-text-secondary {
+  color: var(--admin-text-secondary);
+}
+
+.admin-theme-text-muted {
+  color: var(--admin-text-muted);
+}
+
+.admin-theme-input {
+  background: var(--admin-input-bg);
+  border-color: var(--admin-border);
+  color: var(--admin-text-primary);
+}
+
+.admin-theme-input::placeholder {
+  color: var(--admin-text-muted);
+}
+
+.admin-theme-border {
+  border-color: var(--admin-border);
+}
+
+.admin-theme-hover:hover {
+  background: var(--admin-hover-bg);
+}

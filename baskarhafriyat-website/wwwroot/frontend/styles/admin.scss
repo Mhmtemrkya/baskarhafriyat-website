@@ -1,0 +1,274 @@
+// Admin Panel SCSS Variables
+$gold: #D4AF37;
+$gold-light: #FFD700;
+$gold-dark: #B8860B;
+$black: #000000;
+$gray-900: #111111;
+$gray-800: #1a1a1a;
+$gray-700: #2a2a2a;
+$gray-600: #3a3a3a;
+$gray-500: #6b7280;
+$gray-400: #9ca3af;
+$white: #ffffff;
+
+// Mixins
+@mixin gold-gradient {
+  background: linear-gradient(135deg, $gold 0%, $gold-light 50%, #F4E4C1 100%);
+}
+
+@mixin gold-gradient-text {
+  background: linear-gradient(135deg, $gold 0%, $gold-light 50%, #F4E4C1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@mixin glass-effect {
+  background: rgba($gold, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba($gold, 0.2);
+}
+
+@mixin card-hover {
+  transition: all 0.3s ease;
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba($gold, 0.5);
+    box-shadow: 0 20px 40px rgba($gold, 0.1);
+  }
+}
+
+// Admin Panel Styles
+.admin-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, $gray-900 0%, $black 50%, $gray-900 100%);
+}
+
+.admin-card {
+  @include glass-effect;
+  @include card-hover;
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.admin-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba($black, 0.5);
+  border: 1px solid rgba($gold, 0.2);
+  border-radius: 0.75rem;
+  color: $white;
+  transition: all 0.3s ease;
+  
+  &:focus {
+    outline: none;
+    border-color: $gold;
+    box-shadow: 0 0 0 3px rgba($gold, 0.1);
+  }
+  
+  &::placeholder {
+    color: $gray-500;
+  }
+}
+
+.admin-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $gold;
+  margin-bottom: 0.5rem;
+}
+
+.admin-button {
+  @include gold-gradient;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  color: $black;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba($gold, 0.3);
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.admin-button-secondary {
+  background: rgba($white, 0.05);
+  border: 1px solid rgba($white, 0.1);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  color: $white;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: rgba($white, 0.1);
+    border-color: rgba($gold, 0.3);
+  }
+}
+
+.admin-button-danger {
+  background: rgba(#ef4444, 0.1);
+  border: 1px solid rgba(#ef4444, 0.2);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  color: #f87171;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: rgba(#ef4444, 0.2);
+    color: #fca5a5;
+  }
+}
+
+// Modal Styles
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba($black, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-content {
+  background: $gray-900;
+  border: 1px solid rgba($gold, 0.3);
+  border-radius: 1.5rem;
+  max-width: 42rem;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $gray-800;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: rgba($gold, 0.3);
+    border-radius: 4px;
+    
+    &:hover {
+      background: rgba($gold, 0.5);
+    }
+  }
+}
+
+.modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba($gold, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  padding: 1.5rem;
+  border-top: 1px solid rgba($gold, 0.2);
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+// Table Styles
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  th {
+    text-align: left;
+    padding: 1rem;
+    color: $gold;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border-bottom: 1px solid rgba($gold, 0.2);
+  }
+  
+  td {
+    padding: 1rem;
+    color: $gray-400;
+    border-bottom: 1px solid rgba($white, 0.05);
+  }
+  
+  tr {
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba($gold, 0.05);
+    }
+  }
+}
+
+// Animations
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba($gold, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba($gold-light, 0.8), 0 0 60px rgba($gold, 0.6);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba($gold, 0) 0%,
+    rgba($gold-light, 0.8) 50%,
+    rgba($gold, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
